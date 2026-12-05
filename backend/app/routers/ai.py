@@ -55,12 +55,20 @@ def ai_status(_user: CurrentUser, provider: AIProviderDep) -> AIStatusOut:
 )
 def suggest_metadata(
     payload: SuggestMetadataRequest,
+<<<<<<< HEAD
     user: ContributorUser,
+=======
+    _user: ContributorUser,
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
     _enabled: AIEnabled,
     _limit: AIRateLimited,
     service: AIServiceDep,
 ) -> MetadataSuggestionOut:
+<<<<<<< HEAD
     return service.suggest_metadata(payload.title, payload.content, user)
+=======
+    return service.suggest_metadata(payload.title, payload.content)
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 
 @router.post("/ask", response_model=AskOut, summary="Ask the Wiki a question (answers use only articles you can read)")
@@ -72,6 +80,12 @@ def ask_the_wiki(
 
 @router.post("/write", response_model=WriteOut, summary="Summarize, improve or draft text (Admin/Editor)")
 def writing_help(
+<<<<<<< HEAD
     payload: WriteRequest, user: ContributorUser, _enabled: AIEnabled, _limit: AIRateLimited, service: AIServiceDep
 ) -> WriteOut:
     return service.write(payload, user)
+=======
+    payload: WriteRequest, _user: ContributorUser, _enabled: AIEnabled, _limit: AIRateLimited, service: AIServiceDep
+) -> WriteOut:
+    return service.write(payload)
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804

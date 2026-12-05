@@ -587,9 +587,12 @@
 
 .byline-name {
   font-weight: 700;
+<<<<<<< HEAD
   display: flex;
   align-items: center;
   gap: 8px;
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 }
 
 .byline-meta {
@@ -654,12 +657,15 @@
   text-align: right;
 }
 
+<<<<<<< HEAD
 .author-cell {
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 .toc ul {
   list-style: none;
   margin: 0;

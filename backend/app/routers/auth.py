@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.auth.dependencies import CurrentUser
 from app.database.session import get_db
+<<<<<<< HEAD
 from app.schemas.auth import (
     ChangePasswordRequest,
     ForgotPasswordRequest,
@@ -20,6 +21,11 @@ from app.schemas.common import MessageResponse
 from app.schemas.user import ProfileUpdate, UserOut
 from app.services.auth_service import AuthService
 from app.services.user_service import UserService
+=======
+from app.schemas.auth import LoginRequest, RegisterRequest, TokenResponse
+from app.schemas.user import UserOut
+from app.services.auth_service import AuthService
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -28,29 +34,42 @@ def get_auth_service(db: Annotated[Session, Depends(get_db)]) -> AuthService:
     return AuthService(db)
 
 
+<<<<<<< HEAD
 def get_user_service(db: Annotated[Session, Depends(get_db)]) -> UserService:
     return UserService(db)
 
 
 AuthServiceDep = Annotated[AuthService, Depends(get_auth_service)]
 UserServiceDep = Annotated[UserService, Depends(get_user_service)]
+=======
+AuthServiceDep = Annotated[AuthService, Depends(get_auth_service)]
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 
 @router.post(
     "/register",
     response_model=TokenResponse,
     status_code=status.HTTP_201_CREATED,
+<<<<<<< HEAD
     summary="Register a new account (role selectable, defaults to VIEWER)",
+=======
+    summary="Register a new account (role VIEWER)",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 )
 def register(payload: RegisterRequest, service: AuthServiceDep) -> TokenResponse:
     return service.register(payload)
 
 
+<<<<<<< HEAD
 @router.post("/login", response_model=TokenResponse, summary="Authenticate and obtain a JWT + refresh token")
+=======
+@router.post("/login", response_model=TokenResponse, summary="Authenticate and obtain a JWT")
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 def login(payload: LoginRequest, service: AuthServiceDep) -> TokenResponse:
     return service.login(payload)
 
 
+<<<<<<< HEAD
 @router.post("/refresh", response_model=TokenResponse, summary="Exchange a refresh token for a new access token")
 def refresh(payload: RefreshRequest, service: AuthServiceDep) -> TokenResponse:
     return service.refresh(payload.refresh_token)
@@ -97,3 +116,8 @@ def me(user: CurrentUser) -> UserOut:
 def update_me(payload: ProfileUpdate, user: CurrentUser, service: UserServiceDep) -> UserOut:
     return service.update_profile(user, payload)
 
+=======
+@router.get("/me", response_model=UserOut, summary="Current authenticated user")
+def me(user: CurrentUser) -> UserOut:
+    return UserOut.model_validate(user)
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804

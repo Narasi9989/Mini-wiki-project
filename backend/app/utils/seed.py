@@ -25,10 +25,17 @@ from app.utils.time import utcnow
 logger = get_logger(__name__)
 
 USERS: list[dict[str, str | UserRole]] = [
+<<<<<<< HEAD
     {"name": "Narasimha Choppa", "email": "narasimha.admin@miniwiki.com", "password": "Admin@123", "role": UserRole.ADMIN},
     {"name": "Sonal Pandey", "email": "sonal.editor@miniwiki.com", "password": "Editor@123", "role": UserRole.EDITOR},
     {"name": "Hariskumar Panakkal", "email": "harish.editor@miniwiki.com", "password": "Editor@123", "role": UserRole.EDITOR},
     {"name": "Tharunteja Nakkala", "email": "tharun.viewer@miniwiki.com", "password": "Viewer@123", "role": UserRole.VIEWER},
+=======
+    {"name": "Avery Admin", "email": "admin@miniwiki.io", "password": "Admin@123", "role": UserRole.ADMIN},
+    {"name": "Elena Editor", "email": "editor@miniwiki.io", "password": "Editor@123", "role": UserRole.EDITOR},
+    {"name": "Marcus Reed", "email": "marcus@miniwiki.io", "password": "Editor@123", "role": UserRole.EDITOR},
+    {"name": "Victor Viewer", "email": "viewer@miniwiki.io", "password": "Viewer@123", "role": UserRole.VIEWER},
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 ]
 
 CATEGORIES: list[tuple[str, str]] = [
@@ -44,7 +51,11 @@ ARTICLES: list[dict] = [
     {
         "title": "Engineering Onboarding Checklist",
         "category": "Onboarding",
+<<<<<<< HEAD
         "author": "sonal.editor@miniwiki.com",
+=======
+        "author": "editor@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         "status": ArticleStatus.PUBLISHED,
         "tags": ["onboarding", "checklist", "engineering"],
         "content": """## Welcome aboard!
@@ -68,7 +79,11 @@ This checklist walks you through your **first two weeks** as an engineer.
     {
         "title": "Local Development Environment Setup",
         "category": "Engineering",
+<<<<<<< HEAD
         "author": "sonal.editor@miniwiki.com",
+=======
+        "author": "editor@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         "status": ArticleStatus.PUBLISHED,
         "tags": ["setup", "python", "react", "tooling"],
         "content": """## Prerequisites
@@ -89,7 +104,11 @@ If ports are already in use, run `docker ps` and stop conflicting containers.
     {
         "title": "Code Review Guidelines",
         "category": "Engineering",
+<<<<<<< HEAD
         "author": "harish.editor@miniwiki.com",
+=======
+        "author": "marcus@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         "status": ArticleStatus.PUBLISHED,
         "tags": ["code review", "best practices", "git"],
         "content": """## Purpose
@@ -109,7 +128,11 @@ Code reviews keep our codebase healthy and spread knowledge across the team.
     {
         "title": "Production Deployment Runbook",
         "category": "DevOps",
+<<<<<<< HEAD
         "author": "harish.editor@miniwiki.com",
+=======
+        "author": "marcus@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         "status": ArticleStatus.PUBLISHED,
         "tags": ["deployment", "runbook", "ci-cd", "kubernetes"],
         "content": """## Overview
@@ -128,7 +151,11 @@ Run `kubectl rollout undo deployment/<service> -n production` and notify #incide
     {
         "title": "Incident Response Process",
         "category": "DevOps",
+<<<<<<< HEAD
         "author": "narasimha.admin@miniwiki.com",
+=======
+        "author": "admin@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         "status": ArticleStatus.PUBLISHED,
         "tags": ["incident", "on-call", "runbook"],
         "content": """## Severity levels
@@ -148,7 +175,11 @@ Write a blameless post-mortem within 3 business days.
     {
         "title": "Password & Access Management Policy",
         "category": "Security",
+<<<<<<< HEAD
         "author": "narasimha.admin@miniwiki.com",
+=======
+        "author": "admin@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         "status": ArticleStatus.PUBLISHED,
         "tags": ["security", "policy", "passwords", "mfa"],
         "content": """## Requirements
@@ -163,7 +194,11 @@ Managers review team access every quarter. Unused accounts are disabled after 60
     {
         "title": "Requesting VPN Access",
         "category": "Security",
+<<<<<<< HEAD
         "author": "sonal.editor@miniwiki.com",
+=======
+        "author": "editor@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         "status": ArticleStatus.PUBLISHED,
         "tags": ["vpn", "it", "access"],
         "content": """## How to request
@@ -177,7 +212,11 @@ Access is usually granted within one business day. Install the VPN client from t
     {
         "title": "Product Release Process",
         "category": "Product",
+<<<<<<< HEAD
         "author": "harish.editor@miniwiki.com",
+=======
+        "author": "marcus@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         "status": ArticleStatus.DRAFT,
         "tags": ["release", "product", "process"],
         "content": """## Draft - under review
@@ -194,7 +233,11 @@ We release every two weeks on Wednesday.
     {
         "title": "Remote Work Policy",
         "category": "HR & People",
+<<<<<<< HEAD
         "author": "narasimha.admin@miniwiki.com",
+=======
+        "author": "admin@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         "status": ArticleStatus.PUBLISHED,
         "tags": ["remote", "policy", "hr"],
         "content": """## Eligibility
@@ -212,7 +255,11 @@ A one-time home office stipend is available. Submit receipts via the expense too
     {
         "title": "Annual Leave & Holidays",
         "category": "HR & People",
+<<<<<<< HEAD
         "author": "sonal.editor@miniwiki.com",
+=======
+        "author": "editor@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         "status": ArticleStatus.DRAFT,
         "tags": ["leave", "hr", "holidays"],
         "content": """## Entitlement
@@ -225,7 +272,11 @@ Submit requests in the HR portal at least two weeks in advance for absences long
     {
         "title": "Legacy Monolith Deployment (Deprecated)",
         "category": "DevOps",
+<<<<<<< HEAD
         "author": "harish.editor@miniwiki.com",
+=======
+        "author": "marcus@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         "status": ArticleStatus.ARCHIVED,
         "tags": ["deployment", "legacy"],
         "content": """## Deprecated
@@ -236,7 +287,11 @@ Refer to the *Production Deployment Runbook* instead.
     {
         "title": "API Design Standards",
         "category": "Engineering",
+<<<<<<< HEAD
         "author": "narasimha.admin@miniwiki.com",
+=======
+        "author": "admin@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         "status": ArticleStatus.PUBLISHED,
         "tags": ["api", "rest", "best practices"],
         "content": """## Principles
@@ -256,7 +311,11 @@ Breaking changes require a new major version prefix.
 UPDATES: list[tuple[str, str, dict]] = [
     (
         "Engineering Onboarding Checklist",
+<<<<<<< HEAD
         "narasimha.admin@miniwiki.com",
+=======
+        "admin@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         {
             "append": "\n### Week 3\n- Present a short demo of what you built\n- Give feedback on this checklist\n",
             "summary": "Added week 3 milestones",
@@ -264,7 +323,11 @@ UPDATES: list[tuple[str, str, dict]] = [
     ),
     (
         "Engineering Onboarding Checklist",
+<<<<<<< HEAD
         "sonal.editor@miniwiki.com",
+=======
+        "editor@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         {
             "replace": ("Request access to GitHub, Jira and the VPN", "Request access to GitHub, Jira, Slack and the VPN"),
             "summary": "Added Slack to access requests",
@@ -272,7 +335,11 @@ UPDATES: list[tuple[str, str, dict]] = [
     ),
     (
         "Code Review Guidelines",
+<<<<<<< HEAD
         "sonal.editor@miniwiki.com",
+=======
+        "editor@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         {
             "append": "\n## Automation\nLinters and formatters run in CI. Do not comment on formatting manually.\n",
             "summary": "Documented automated checks",
@@ -280,7 +347,11 @@ UPDATES: list[tuple[str, str, dict]] = [
     ),
     (
         "Production Deployment Runbook",
+<<<<<<< HEAD
         "narasimha.admin@miniwiki.com",
+=======
+        "admin@miniwiki.io",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         {
             "replace": ("Monitor the rollout dashboard for 15 minutes", "Monitor the rollout dashboard and error rates for 30 minutes"),
             "summary": "Extended monitoring window after Q3 incident",

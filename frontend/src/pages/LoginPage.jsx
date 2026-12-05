@@ -1,4 +1,5 @@
 import { useState } from 'react';
+<<<<<<< HEAD
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getErrorMessage, getFieldErrors } from '../api/axiosClient';
 import Icon from '../components/Icon';
@@ -37,6 +38,20 @@ const ROLE_OPTIONS = [
   { role: ROLES.ADMIN, label: 'Admin', description: 'Full system access' },
   { role: ROLES.EDITOR, label: 'Editor', description: 'Create, edit and publish articles' },
   { role: ROLES.VIEWER, label: 'Viewer', description: 'Read-only access' },
+=======
+import { useLocation, useNavigate } from 'react-router-dom';
+import { getErrorMessage, getFieldErrors } from '../api/axiosClient';
+import Icon from '../components/Icon';
+import { Spinner } from '../components/Loader';
+import { useAuth } from '../hooks/useAuth';
+import { useToast } from '../hooks/useToast';
+import AuthLayout from '../layouts/AuthLayout';
+
+const DEMO_ACCOUNTS = [
+  { role: 'ADMIN', email: 'admin@miniwiki.io', password: 'Admin@123', note: 'Full access' },
+  { role: 'EDITOR', email: 'editor@miniwiki.io', password: 'Editor@123', note: 'Write & publish' },
+  { role: 'VIEWER', email: 'viewer@miniwiki.io', password: 'Viewer@123', note: 'Read only' },
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 ];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -55,6 +70,7 @@ function Field({ icon, error, ...props }) {
 
 export default function LoginPage() {
   const [mode, setMode] = useState('login');
+<<<<<<< HEAD
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -64,6 +80,9 @@ export default function LoginPage() {
     confirm: '',
     role: ROLES.VIEWER,
   });
+=======
+  const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '' });
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -107,6 +126,7 @@ export default function LoginPage() {
       const user =
         mode === 'login'
           ? await login(form.email.trim(), form.password)
+<<<<<<< HEAD
           : await register({
               name: form.name.trim(),
               email: form.email.trim(),
@@ -116,6 +136,9 @@ export default function LoginPage() {
               confirm_password: form.confirm,
               role: form.role,
             });
+=======
+          : await register({ name: form.name.trim(), email: form.email.trim(), password: form.password });
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
       toast.success(mode === 'login' ? `Welcome back, ${user.name.split(' ')[0]}!` : 'Account created. Welcome!');
       navigate(location.state?.from?.pathname || '/dashboard', { replace: true });
     } catch (err) {
@@ -140,7 +163,11 @@ export default function LoginPage() {
         <p className="auth-sub">
           {mode === 'login'
             ? 'Access articles, runbooks and team knowledge.'
+<<<<<<< HEAD
             : 'Choose the role that matches how you will use the portal.'}
+=======
+            : 'New accounts start with Viewer access. An admin can upgrade your role.'}
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         </p>
 
         <div className="segmented auth-tabs">
@@ -178,12 +205,15 @@ export default function LoginPage() {
             error={errors.email}
             autoComplete="email"
           />
+<<<<<<< HEAD
           {mode === 'register' && (
             <div className="grid grid-cols-2 gap-3">
               <Field icon="shield" placeholder="Employee ID (optional)" value={form.employeeId} onChange={update('employeeId')} />
               <Field icon="folder" placeholder="Department (optional)" value={form.department} onChange={update('department')} />
             </div>
           )}
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
           <Field
             icon="lock"
             type="password"
@@ -193,6 +223,7 @@ export default function LoginPage() {
             error={errors.password}
             autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
           />
+<<<<<<< HEAD
           {mode === 'login' && (
             <div style={{ textAlign: 'right', marginTop: -8 }}>
               <Link to="/forgot-password" className="field-hint">
@@ -232,6 +263,18 @@ export default function LoginPage() {
                 </p>
               </div>
             </>
+=======
+          {mode === 'register' && (
+            <Field
+              icon="lock"
+              type="password"
+              placeholder="Confirm password"
+              value={form.confirm}
+              onChange={update('confirm')}
+              error={errors.confirm}
+              autoComplete="new-password"
+            />
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
           )}
           <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={submitting}>
             {submitting && <Spinner size={16} />}
@@ -247,8 +290,14 @@ export default function LoginPage() {
           <div className="demo-grid">
             {DEMO_ACCOUNTS.map((a) => (
               <button type="button" key={a.role} className="demo-account" onClick={() => fillDemo(a)}>
+<<<<<<< HEAD
                 <RoleBadge role={a.role} />
                 <span className="demo-name">{a.name}</span>
+=======
+                <span className={`badge badge-soft badge-${a.role === 'ADMIN' ? 'danger' : a.role === 'EDITOR' ? 'primary' : 'info'}`}>
+                  {a.role}
+                </span>
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
                 <span className="demo-note">{a.note}</span>
               </button>
             ))}

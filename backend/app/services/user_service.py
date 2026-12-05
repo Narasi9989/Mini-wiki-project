@@ -10,7 +10,11 @@ from app.models.enums import UserRole
 from app.models.user import User
 from app.repositories.user_repository import UserRepository
 from app.schemas.common import Page
+<<<<<<< HEAD
 from app.schemas.user import ProfileUpdate, UserCreate, UserOut, UserUpdate
+=======
+from app.schemas.user import UserCreate, UserOut, UserUpdate
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 logger = get_logger(__name__)
 
@@ -69,6 +73,7 @@ class UserService:
         logger.info("User %s updated by admin %s", user.id, actor.id)
         return UserOut.model_validate(user)
 
+<<<<<<< HEAD
     def update_profile(self, user: User, data: ProfileUpdate) -> UserOut:
         """Self-service edit: only name/department. Role changes must go through an admin."""
         if data.name is not None:
@@ -80,6 +85,8 @@ class UserService:
         logger.info("User %s updated their own profile", user.id)
         return UserOut.model_validate(user)
 
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
     def delete_user(self, user_id: int, actor: User) -> None:
         user = self._get_or_404(user_id)
         if user.id == actor.id:

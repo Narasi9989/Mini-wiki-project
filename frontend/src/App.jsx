@@ -7,6 +7,7 @@ import ArticleEditPage from './pages/ArticleEditPage';
 import ArticlesPage from './pages/ArticlesPage';
 import AskPage from './pages/AskPage';
 import CategoriesPage from './pages/CategoriesPage';
+<<<<<<< HEAD
 import CollectionDetailPage from './pages/CollectionDetailPage';
 import CollectionsPage from './pages/CollectionsPage';
 import DashboardPage from './pages/DashboardPage';
@@ -15,6 +16,11 @@ import LoginPage from './pages/LoginPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ProfilePage from './pages/ProfilePage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
+=======
+import DashboardPage from './pages/DashboardPage';
+import LoginPage from './pages/LoginPage';
+import NotFoundPage from './pages/NotFoundPage';
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 import SearchPage from './pages/SearchPage';
 import UsersPage from './pages/UsersPage';
 import VersionHistoryPage from './pages/VersionHistoryPage';
@@ -32,6 +38,7 @@ export default function App() {
         }
       />
       <Route
+<<<<<<< HEAD
         path="/forgot-password"
         element={
           <PublicOnlyRoute>
@@ -48,6 +55,8 @@ export default function App() {
         }
       />
       <Route
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         element={
           <ProtectedRoute>
             <MainLayout />
@@ -85,9 +94,12 @@ export default function App() {
         <Route path="search" element={<SearchPage />} />
         <Route path="ask" element={<AskPage />} />
         <Route path="categories" element={<CategoriesPage />} />
+<<<<<<< HEAD
         <Route path="collections" element={<CollectionsPage />} />
         <Route path="collections/:id" element={<CollectionDetailPage />} />
         <Route path="profile" element={<ProfilePage />} />
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         <Route
           path="users"
           element={

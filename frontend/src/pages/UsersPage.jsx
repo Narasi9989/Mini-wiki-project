@@ -14,7 +14,11 @@ import { useAuth } from '../hooks/useAuth';
 import { useDebounce } from '../hooks/useDebounce';
 import { useToast } from '../hooks/useToast';
 import { userService } from '../services/userService';
+<<<<<<< HEAD
 import { formatDate, formatDateTime } from '../utils/format';
+=======
+import { formatDate } from '../utils/format';
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 import { ROLES } from '../utils/permissions';
 
 const EMPTY_FORM = { name: '', email: '', password: '', role: ROLES.VIEWER };
@@ -160,8 +164,12 @@ export default function UsersPage() {
                 <tr>
                   <th>User</th>
                   <th>Role</th>
+<<<<<<< HEAD
                   <th>Registered</th>
                   <th>Last login</th>
+=======
+                  <th>Joined</th>
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
                   <th className="text-right">Actions</th>
                 </tr>
               </thead>
@@ -169,7 +177,11 @@ export default function UsersPage() {
                 {loading && !data &&
                   Array.from({ length: 4 }).map((_, i) => (
                     <tr key={i}>
+<<<<<<< HEAD
                       <td colSpan={5}>
+=======
+                      <td colSpan={4}>
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
                         <Skeleton height={28} />
                       </td>
                     </tr>
@@ -189,7 +201,10 @@ export default function UsersPage() {
                     </td>
                     <td>
                       <div className="role-select-wrap">
+<<<<<<< HEAD
                         <RoleBadge role={u.role} />
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
                         <select
                           className="select select-sm"
                           value={u.role}
@@ -207,7 +222,10 @@ export default function UsersPage() {
                       </div>
                     </td>
                     <td className="nowrap">{formatDate(u.created_at)}</td>
+<<<<<<< HEAD
                     <td className="nowrap">{u.last_login_at ? formatDateTime(u.last_login_at) : 'Never'}</td>
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
                     <td className="text-right">
                       <button
                         className="icon-btn icon-btn-sm danger"

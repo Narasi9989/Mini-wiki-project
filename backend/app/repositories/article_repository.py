@@ -102,6 +102,7 @@ class ArticleRepository:
     def count_active(self) -> int:
         return self.db.scalar(select(func.count(Article.id)).where(Article.is_deleted.is_(False))) or 0
 
+<<<<<<< HEAD
     def count_matching(self, filters: ArticleFilter) -> int:
         """Exact count for a filter, used by deterministic (non-LLM) answers such as 'how many ... articles'."""
         conditions = self._conditions(filters)
@@ -113,6 +114,8 @@ class ArticleRepository:
         stmt = select(Article).where(*conditions).order_by(Article.updated_at.desc()).limit(limit)
         return list(self.db.scalars(stmt).unique().all())
 
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
     def count_by_status(self) -> dict[ArticleStatus, int]:
         rows = self.db.execute(
             select(Article.status, func.count(Article.id))
@@ -131,6 +134,7 @@ class ArticleRepository:
         stmt = stmt.order_by(Article.updated_at.desc(), Article.id.desc()).limit(limit)
         return list(self.db.scalars(stmt).unique().all())
 
+<<<<<<< HEAD
     def count_contributors(self) -> int:
         """Distinct authors of currently active (non-deleted) articles."""
         return (
@@ -153,6 +157,8 @@ class ArticleRepository:
             or 0
         )
 
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
     def add(self, article: Article) -> Article:
         self.db.add(article)
         self.db.flush()

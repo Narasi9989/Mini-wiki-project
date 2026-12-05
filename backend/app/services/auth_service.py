@@ -1,9 +1,14 @@
+<<<<<<< HEAD
 """Authentication business logic: registration, login, refresh tokens and password management."""
+=======
+"""Authentication business logic."""
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 from sqlalchemy.orm import Session
 
 from app.auth.jwt_handler import create_access_token
 from app.auth.password import hash_password, verify_password
+<<<<<<< HEAD
 from app.core.exceptions import BadRequestException, ConflictException, NotFoundException, UnauthorizedException
 from app.core.logging_config import get_logger
 from app.models.user import User
@@ -19,6 +24,15 @@ from app.schemas.auth import (
 )
 from app.schemas.user import UserOut
 from app.utils.time import utcnow
+=======
+from app.core.exceptions import ConflictException, UnauthorizedException
+from app.core.logging_config import get_logger
+from app.models.enums import UserRole
+from app.models.user import User
+from app.repositories.user_repository import UserRepository
+from app.schemas.auth import LoginRequest, RegisterRequest, TokenResponse
+from app.schemas.user import UserOut
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 logger = get_logger(__name__)
 
@@ -27,14 +41,18 @@ class AuthService:
     def __init__(self, db: Session) -> None:
         self.db = db
         self.users = UserRepository(db)
+<<<<<<< HEAD
         self.refresh_tokens = RefreshTokenRepository(db)
         self.password_resets = PasswordResetRepository(db)
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
     def register(self, data: RegisterRequest) -> TokenResponse:
         email = data.email.lower()
         if self.users.get_by_email(email):
             raise ConflictException("An account with this email already exists")
 
+<<<<<<< HEAD
         # Self registration honours the role picked on the form (defaults to VIEWER). Admins can
         # change anyone's role later from the User Management page.
         user = User(
@@ -49,6 +67,14 @@ class AuthService:
         self.db.commit()
         self.db.refresh(user)
         logger.info("New user registered: id=%s email=%s role=%s", user.id, user.email, user.role.value)
+=======
+        # Self registration always creates a VIEWER. Admins can promote users later.
+        user = User(name=data.name, email=email, password_hash=hash_password(data.password), role=UserRole.VIEWER)
+        self.users.add(user)
+        self.db.commit()
+        self.db.refresh(user)
+        logger.info("New user registered: id=%s email=%s", user.id, user.email)
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         return self._token_for(user)
 
     def login(self, data: LoginRequest) -> TokenResponse:
@@ -56,6 +82,7 @@ class AuthService:
         if user is None or not verify_password(data.password, user.password_hash):
             logger.warning("Failed login attempt for %s", data.email)
             raise UnauthorizedException("Invalid email or password")
+<<<<<<< HEAD
         user.last_login_at = utcnow()
         self.db.commit()
         self.db.refresh(user)
@@ -128,3 +155,12 @@ class AuthService:
             user=UserOut.model_validate(user),
         )
 
+=======
+        logger.info("User logged in: id=%s role=%s", user.id, user.role.value)
+        return self._token_for(user)
+
+    @staticmethod
+    def _token_for(user: User) -> TokenResponse:
+        token, expires_in = create_access_token(user.id, user.role.value)
+        return TokenResponse(access_token=token, expires_in=expires_in, user=UserOut.model_validate(user))
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804

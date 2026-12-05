@@ -14,6 +14,7 @@ export const authService = {
     const { data } = await apiClient.get(ENDPOINTS.auth.me);
     return data;
   },
+<<<<<<< HEAD
   async updateProfile(payload) {
     const { data } = await apiClient.patch(ENDPOINTS.auth.me, payload);
     return data;
@@ -38,4 +39,6 @@ export const authService = {
     });
     return data;
   },
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 };

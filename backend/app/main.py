@@ -22,7 +22,11 @@ DESCRIPTION = """
 * Roles: **ADMIN**, **EDITOR**, **VIEWER** (role based access control).
 * Articles support categories, tags, soft delete, automatic version history and version comparison.
 
+<<<<<<< HEAD
 Demo accounts: `narasimha.admin@miniwiki.com / Admin@123`, `sonal.editor@miniwiki.com / Editor@123`, `tharun.viewer@miniwiki.com / Viewer@123`
+=======
+Demo accounts: `admin@miniwiki.io / Admin@123`, `editor@miniwiki.io / Editor@123`, `viewer@miniwiki.io / Viewer@123`
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 """
 
 OPENAPI_TAGS = [
@@ -31,7 +35,10 @@ OPENAPI_TAGS = [
     {"name": "Categories", "description": "Knowledge categories"},
     {"name": "Articles", "description": "Articles, search, versions and comparison"},
     {"name": "Tags", "description": "Tag catalogue"},
+<<<<<<< HEAD
     {"name": "Collections", "description": "Named groupings of articles"},
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
     {"name": "Dashboard", "description": "Statistics"},
     {"name": "AI", "description": "Optional AI features (enabled with AI_ENABLED and ANTHROPIC_API_KEY)"},
     {"name": "Health", "description": "Service health"},
@@ -86,5 +93,8 @@ if __name__ == "__main__":
     import uvicorn
 
     uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804

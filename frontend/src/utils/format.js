@@ -56,9 +56,13 @@ export function pluralize(count, word, plural = `${word}s`) {
 
 export const STATUS_META = {
   DRAFT: { label: 'Draft', tone: 'warning', icon: 'edit' },
+<<<<<<< HEAD
   IN_REVIEW: { label: 'In Review', tone: 'info', icon: 'clock' },
   PUBLISHED: { label: 'Published', tone: 'success', icon: 'check' },
   NEEDS_UPDATE: { label: 'Needs Update', tone: 'danger', icon: 'alert' },
+=======
+  PUBLISHED: { label: 'Published', tone: 'success', icon: 'check' },
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
   ARCHIVED: { label: 'Archived', tone: 'muted', icon: 'archive' },
 };
 

@@ -2,7 +2,10 @@
 
 from functools import lru_cache
 from pathlib import Path
+<<<<<<< HEAD
 from datetime import timedelta
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 from typing import Literal
 
 from pydantic import SecretStr
@@ -32,8 +35,11 @@ class Settings(BaseSettings):
     JWT_SECRET_KEY: str = "mini-wiki-development-secret-key-change-me-0123456789"
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 480
+<<<<<<< HEAD
     REFRESH_TOKEN_EXPIRE_DAYS: int = 14
     PASSWORD_RESET_TOKEN_EXPIRE_MINUTES: int = 30
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
 
@@ -82,6 +88,7 @@ class Settings(BaseSettings):
     def cors_origins(self) -> list[str]:
         return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
 
+<<<<<<< HEAD
     @property
     def refresh_token_lifetime(self) -> timedelta:
         return timedelta(days=self.REFRESH_TOKEN_EXPIRE_DAYS)
@@ -90,6 +97,8 @@ class Settings(BaseSettings):
     def password_reset_token_lifetime(self) -> timedelta:
         return timedelta(minutes=self.PASSWORD_RESET_TOKEN_EXPIRE_MINUTES)
 
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 @lru_cache
 def get_settings() -> Settings:

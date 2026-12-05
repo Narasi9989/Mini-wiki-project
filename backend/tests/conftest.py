@@ -12,11 +12,16 @@ os.environ["SEED_ON_STARTUP"] = "true"
 os.environ["LOG_LEVEL"] = "WARNING"
 # Never use the developer's real AI settings or keys from backend/.env: tests opt in with a fake provider.
 os.environ["AI_ENABLED"] = "false"
+<<<<<<< HEAD
 os.environ["AI_PROVIDER"] = "anthropic"
 os.environ["GEMINI_API_KEY"] = ""
 os.environ["ANTHROPIC_API_KEY"] = ""
 os.environ["OLLAMA_BASE_URL"] = "http://localhost:11434"
 os.environ["OLLAMA_MODEL"] = "qwen2.5:7b"
+=======
+os.environ["GEMINI_API_KEY"] = ""
+os.environ["ANTHROPIC_API_KEY"] = ""
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
@@ -38,17 +43,29 @@ def _login(client: TestClient, email: str, password: str) -> dict[str, str]:
 
 @pytest.fixture(scope="session")
 def admin(client: TestClient) -> dict[str, str]:
+<<<<<<< HEAD
     return _login(client, "narasimha.admin@miniwiki.com", "Admin@123")
+=======
+    return _login(client, "admin@miniwiki.io", "Admin@123")
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 
 @pytest.fixture(scope="session")
 def editor(client: TestClient) -> dict[str, str]:
+<<<<<<< HEAD
     return _login(client, "sonal.editor@miniwiki.com", "Editor@123")
+=======
+    return _login(client, "editor@miniwiki.io", "Editor@123")
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 
 @pytest.fixture(scope="session")
 def viewer(client: TestClient) -> dict[str, str]:
+<<<<<<< HEAD
     return _login(client, "tharun.viewer@miniwiki.com", "Viewer@123")
+=======
+    return _login(client, "viewer@miniwiki.io", "Viewer@123")
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 
 @pytest.fixture

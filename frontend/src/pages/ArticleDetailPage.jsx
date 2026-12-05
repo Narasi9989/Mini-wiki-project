@@ -7,7 +7,10 @@ import EmptyState from '../components/EmptyState';
 import Icon from '../components/Icon';
 import { FullPageLoader, Spinner } from '../components/Loader';
 import MarkdownRenderer from '../components/MarkdownRenderer';
+<<<<<<< HEAD
 import RoleBadge from '../components/RoleBadge';
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 import StatusBadge from '../components/StatusBadge';
 import { useAsync } from '../hooks/useAsync';
 import { useAuth } from '../hooks/useAuth';
@@ -131,9 +134,13 @@ export default function ArticleDetailPage() {
             <div className="article-byline">
               <Avatar name={article.author.name} size={36} />
               <div>
+<<<<<<< HEAD
                 <div className="byline-name">
                   {article.author.name} <RoleBadge role={article.author.role} />
                 </div>
+=======
+                <div className="byline-name">{article.author.name}</div>
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
                 <div className="byline-meta">
                   Published {formatDateTime(article.created_at)} · Updated {timeAgo(article.updated_at)}
                 </div>
@@ -219,9 +226,13 @@ export default function ArticleDetailPage() {
             <dl className="details-list">
               <div>
                 <dt>Author</dt>
+<<<<<<< HEAD
                 <dd className="author-cell">
                   {article.author.name} <RoleBadge role={article.author.role} />
                 </dd>
+=======
+                <dd>{article.author.name}</dd>
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
               </div>
               <div>
                 <dt>Category</dt>

@@ -93,9 +93,12 @@ export default function Topbar({ onMenuClick }) {
                 <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />
                 {theme === 'dark' ? 'Light mode' : 'Dark mode'}
               </button>
+<<<<<<< HEAD
               <Link to="/profile" className="dropdown-item" onClick={() => setMenuOpen(false)}>
                 <Icon name="user" size={16} /> My profile
               </Link>
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
               <button className="dropdown-item danger" onClick={logout}>
                 <Icon name="logout" size={16} /> Sign out
               </button>

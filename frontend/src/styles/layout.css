@@ -141,10 +141,13 @@
 .sidebar-user-info {
   flex: 1;
   min-width: 0;
+<<<<<<< HEAD
   display: flex;
   flex-direction: column;
   gap: 4px;
   align-items: flex-start;
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 }
 
 .sidebar-user-name {
@@ -530,12 +533,15 @@
   color: var(--text-3);
 }
 
+<<<<<<< HEAD
 .demo-name {
   font-size: 13px;
   font-weight: 600;
   color: var(--text-1);
 }
 
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .app-main {

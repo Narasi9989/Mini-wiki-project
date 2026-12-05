@@ -38,7 +38,10 @@ export function AuthProvider({ children }) {
 
   const applySession = useCallback((session) => {
     tokenStorage.set(session.access_token);
+<<<<<<< HEAD
     tokenStorage.setRefresh(session.refresh_token);
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
     setUser(session.user);
     return session.user;
   }, []);
@@ -54,6 +57,7 @@ export function AuthProvider({ children }) {
   );
 
   const logout = useCallback(() => {
+<<<<<<< HEAD
     const refreshToken = tokenStorage.getRefresh();
     tokenStorage.clear();
     setUser(null);
@@ -64,13 +68,22 @@ export function AuthProvider({ children }) {
     const updated = await authService.updateProfile(payload);
     setUser(updated);
     return updated;
+=======
+    tokenStorage.clear();
+    setUser(null);
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
   }, []);
 
   const hasRole = useCallback((...roles) => Boolean(user && roles.includes(user.role)), [user]);
 
   const value = useMemo(
+<<<<<<< HEAD
     () => ({ user, initializing, isAuthenticated: Boolean(user), login, register, logout, updateProfile, hasRole }),
     [user, initializing, login, register, logout, updateProfile, hasRole],
+=======
+    () => ({ user, initializing, isAuthenticated: Boolean(user), login, register, logout, hasRole }),
+    [user, initializing, login, register, logout, hasRole],
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -3,11 +3,14 @@ export const ENDPOINTS = {
     login: '/auth/login',
     register: '/auth/register',
     me: '/auth/me',
+<<<<<<< HEAD
     refresh: '/auth/refresh',
     logout: '/auth/logout',
     forgotPassword: '/auth/forgot-password',
     resetPassword: '/auth/reset-password',
     changePassword: '/auth/change-password',
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
   },
   users: {
     root: '/users',
@@ -27,12 +30,15 @@ export const ENDPOINTS = {
     compare: (id) => `/articles/${id}/compare`,
   },
   tags: { root: '/tags' },
+<<<<<<< HEAD
   collections: {
     root: '/collections',
     byId: (id) => `/collections/${id}`,
     addArticle: (id, articleId) => `/collections/${id}/articles/${articleId}`,
     removeArticle: (id, articleId) => `/collections/${id}/articles/${articleId}`,
   },
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
   dashboard: { stats: '/dashboard/stats' },
   ai: {
     status: '/ai/status',
@@ -41,4 +47,7 @@ export const ENDPOINTS = {
     write: '/ai/write',
   },
 };
+<<<<<<< HEAD
 
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804

@@ -21,6 +21,7 @@ tag covers an important topic. Tags may contain only letters, numbers, spaces an
 For `category`, return the exact name of one existing category, or null if none fits. Never invent a category.
 Put one short sentence explaining your choice in `reason`. {UNTRUSTED_CONTENT_RULE}"""
 
+<<<<<<< HEAD
 ASK_SYSTEM = f"""You answer employees' questions using only the internal wiki articles provided below.
 
 STRICT GROUNDING RULES (follow exactly):
@@ -35,6 +36,15 @@ STRICT GROUNDING RULES (follow exactly):
   in the supplied articles, and list in `source_ids` the ids of every article you actually used.
 - When asked to list or enumerate articles, list only the titles of the articles supplied to you - never
   add, remove or rename any.
+=======
+ASK_SYSTEM = f"""You answer employees' questions using only the internal wiki articles provided.
+Rules:
+- Use only information stated in the articles. Do not use outside knowledge and do not guess.
+- If the articles do not contain enough information to answer, set `answered` to false and use `answer`
+  to say briefly that the wiki does not cover it (and what is missing). Leave `source_ids` empty.
+- Otherwise set `answered` to true, give a concise answer (Markdown allowed, under 200 words) and list in
+  `source_ids` the ids of the articles you actually used.
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 {UNTRUSTED_CONTENT_RULE}"""
 
 WRITING_SYSTEM = f"""You are a writing assistant inside an internal wiki's Markdown editor.

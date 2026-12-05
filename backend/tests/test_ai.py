@@ -206,6 +206,7 @@ def test_extract_search_terms() -> None:
     assert extract_search_terms("How do I request VPN access for my laptop?") == ["request", "vpn", "access", "laptop"]
 
 
+<<<<<<< HEAD
 # ------------------------------------------------------------------ deterministic DB-aware answers
 def test_ask_counts_category_articles_without_llm(client: TestClient, editor: dict, fake_ai: FakeProvider) -> None:
     response = client.post(
@@ -282,6 +283,8 @@ def test_ask_application_knowledge_bypasses_llm(client: TestClient, viewer: dict
     assert fake_ai.calls == []
 
 
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 def test_ask_answers_with_sources(client: TestClient, viewer: dict, fake_ai: FakeProvider) -> None:
     def answer_with_first_candidate(**kwargs: Any) -> Any:
         prompt = kwargs["prompt"]
@@ -308,18 +311,26 @@ def test_ask_answers_with_sources(client: TestClient, viewer: dict, fake_ai: Fak
 def test_ask_unsupported_question(client: TestClient, viewer: dict, fake_ai: FakeProvider) -> None:
     # Nothing in the wiki matches: answer without calling the model.
     response = client.post("/api/ai/ask", headers=viewer, json={"question": "qwertyzzx plimbozzle?"})
+<<<<<<< HEAD
     assert response.json() == {"answered": False, "answer": NO_MATCH_ANSWER, "sources": [], "grounded_by": "articles"}
+=======
+    assert response.json() == {"answered": False, "answer": NO_MATCH_ANSWER, "sources": []}
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
     assert fake_ai.calls == []
 
     # Articles match but the model says they don't answer it: no sources are returned.
     fake_ai.responses["AnswerOutput"] = {"answered": False, "answer": "The wiki doesn't cover this.", "source_ids": [1]}
     data = client.post("/api/ai/ask", headers=viewer, json={"question": "What is the VPN budget for 2031?"}).json()
+<<<<<<< HEAD
     assert data == {
         "answered": False,
         "answer": "The wiki doesn't cover this.",
         "sources": [],
         "grounded_by": "articles",
     }
+=======
+    assert data == {"answered": False, "answer": "The wiki doesn't cover this.", "sources": []}
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
     assert len(fake_ai.calls) == 1
 
 
@@ -336,7 +347,11 @@ def test_ask_respects_viewer_permissions(
 
     question = {"question": f"{secret}?"}
     viewer_answer = client.post("/api/ai/ask", headers=viewer, json=question).json()
+<<<<<<< HEAD
     assert viewer_answer == {"answered": False, "answer": NO_MATCH_ANSWER, "sources": [], "grounded_by": "articles"}
+=======
+    assert viewer_answer == {"answered": False, "answer": NO_MATCH_ANSWER, "sources": []}
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
     assert fake_ai.calls == []  # the draft was never retrieved, so nothing was sent to the model
 
     # Even when the question also matches published articles, the draft never reaches the prompt.

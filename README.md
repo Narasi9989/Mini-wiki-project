@@ -64,12 +64,21 @@ The suite uses a separate temporary SQLite database and never touches `mini_wiki
 
 ### Demo accounts
 
+<<<<<<< HEAD
 | Role   | Name                 | Email                            | Password    |
 |--------|----------------------|-----------------------------------|-------------|
 | ADMIN  | Narasimha Choppa     | narasimha.admin@miniwiki.com     | Admin@123   |
 | EDITOR | Sonal Pandey         | sonal.editor@miniwiki.com        | Editor@123  |
 | EDITOR | Hariskumar Panakkal  | harish.editor@miniwiki.com       | Editor@123  |
 | VIEWER | Tharunteja Nakkala   | tharun.viewer@miniwiki.com       | Viewer@123  |
+=======
+| Role   | Email                | Password    |
+|--------|----------------------|-------------|
+| ADMIN  | admin@miniwiki.io    | Admin@123   |
+| EDITOR | editor@miniwiki.io   | Editor@123  |
+| EDITOR | marcus@miniwiki.io   | Editor@123  |
+| VIEWER | viewer@miniwiki.io   | Viewer@123  |
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 The login page has one-click buttons that fill in these accounts.
 

@@ -5,7 +5,10 @@ import App from './App';
 import { AuthProvider } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { ToastProvider } from './contexts/ToastContext';
+<<<<<<< HEAD
 import './styles/tailwind.css';
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 import './styles/variables.css';
 import './styles/base.css';
 import './styles/layout.css';

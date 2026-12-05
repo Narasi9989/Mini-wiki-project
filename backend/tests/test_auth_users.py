@@ -25,7 +25,11 @@ def test_invalid_token_rejected(client: TestClient) -> None:
 
 
 def test_wrong_password(client: TestClient) -> None:
+<<<<<<< HEAD
     response = client.post("/api/auth/login", json={"email": "narasimha.admin@miniwiki.com", "password": "wrong"})
+=======
+    response = client.post("/api/auth/login", json={"email": "admin@miniwiki.io", "password": "wrong"})
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
     assert response.status_code == 401
     assert response.json()["error"] == "UNAUTHORIZED"
 

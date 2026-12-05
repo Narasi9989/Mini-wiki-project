@@ -73,6 +73,7 @@ def test_restore(client: TestClient, editor: dict, article: dict) -> None:
 
 def test_dashboard_and_tags(client: TestClient, viewer: dict) -> None:
     stats = client.get("/api/dashboard/stats", headers=viewer).json()
+<<<<<<< HEAD
     assert stats["total_articles"] == (
         stats["draft_articles"]
         + stats["in_review_articles"]
@@ -80,6 +81,9 @@ def test_dashboard_and_tags(client: TestClient, viewer: dict) -> None:
         + stats["needs_update_articles"]
         + stats["archived_articles"]
     )
+=======
+    assert stats["total_articles"] == stats["draft_articles"] + stats["published_articles"] + stats["archived_articles"]
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
     assert all(a["status"] == "PUBLISHED" for a in stats["recent_updates"])
 
     tags = client.get("/api/tags", headers=viewer, params={"limit": 5}).json()

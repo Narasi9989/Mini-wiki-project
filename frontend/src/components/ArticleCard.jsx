@@ -3,7 +3,10 @@ import { highlight } from '../utils/markdown';
 import { timeAgo } from '../utils/format';
 import Avatar from './Avatar';
 import Icon from './Icon';
+<<<<<<< HEAD
 import RoleBadge from './RoleBadge';
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 import StatusBadge from './StatusBadge';
 
 export default function ArticleCard({ article, term = '', index = 0 }) {
@@ -36,7 +39,10 @@ export default function ArticleCard({ article, term = '', index = 0 }) {
         <span className="article-card-author">
           <Avatar name={article.author?.name} size={24} />
           {article.author?.name}
+<<<<<<< HEAD
           {article.author?.role && <RoleBadge role={article.author.role} />}
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         </span>
         <span className="muted-text">
           <Icon name="clock" size={13} /> {timeAgo(article.updated_at)}

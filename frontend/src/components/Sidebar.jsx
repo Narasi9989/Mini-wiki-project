@@ -5,7 +5,10 @@ import { useAuth } from '../hooks/useAuth';
 import { permissions } from '../utils/permissions';
 import Avatar from './Avatar';
 import Icon from './Icon';
+<<<<<<< HEAD
 import RoleBadge from './RoleBadge';
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 const NAV_SECTIONS = [
   {
@@ -13,7 +16,10 @@ const NAV_SECTIONS = [
     items: [
       { to: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
       { to: '/articles', label: 'Articles', icon: 'book', end: true },
+<<<<<<< HEAD
       { to: '/collections', label: 'Collections', icon: 'layers' },
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
       { to: '/search', label: 'Search', icon: 'search' },
       { to: '/ask', label: 'Ask the Wiki', icon: 'sparkles', requiresAI: true },
       { to: '/categories', label: 'Categories', icon: 'folder' },
@@ -69,6 +75,7 @@ export default function Sidebar({ open, onClose }) {
 
         <div className="sidebar-footer">
           <div className="sidebar-user">
+<<<<<<< HEAD
             <NavLink to="/profile" className="flex min-w-0 flex-1 items-center gap-[10px] no-underline" onClick={onClose}>
               <Avatar name={user?.name} size={36} />
               <div className="sidebar-user-info">
@@ -76,6 +83,15 @@ export default function Sidebar({ open, onClose }) {
                 <RoleBadge role={user?.role} />
               </div>
             </NavLink>
+=======
+            <Avatar name={user?.name} size={36} />
+            <div className="sidebar-user-info">
+              <div className="sidebar-user-name">{user?.name}</div>
+              <div className="sidebar-user-role">
+                <Icon name="shield" size={12} /> {user?.role}
+              </div>
+            </div>
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
             <button className="icon-btn sidebar-logout" onClick={logout} title="Sign out" aria-label="Sign out">
               <Icon name="logout" size={17} />
             </button>

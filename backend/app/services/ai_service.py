@@ -5,25 +5,38 @@ All article access goes through ``ArticleService`` so the caller's existing perm
 """
 
 import re
+<<<<<<< HEAD
 import time
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 from html import escape
 
 from sqlalchemy import update
 from sqlalchemy.orm import Session
 
+<<<<<<< HEAD
 from app.ai import intent, prompts
+=======
+from app.ai import prompts
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 from app.ai.provider import AIProvider
 from app.core.exceptions import AIDisabledException, AIServiceException
 from app.core.logging_config import get_logger
 from app.database.session import SessionLocal
 from app.models.article import Article, ArticleVersion
 from app.models.user import User
+<<<<<<< HEAD
 from app.repositories.ai_log_repository import AIQueryLogRepository
 from app.repositories.article_repository import ArticleFilter, ArticleRepository
 from app.repositories.category_repository import CategoryRepository
 from app.repositories.tag_repository import TagRepository
 from app.repositories.user_repository import UserRepository
 from app.repositories.version_repository import VersionRepository
+=======
+from app.repositories.article_repository import ArticleFilter
+from app.repositories.category_repository import CategoryRepository
+from app.repositories.tag_repository import TagRepository
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 from app.schemas.ai import (
     AnswerOutput,
     AskOut,
@@ -37,7 +50,10 @@ from app.schemas.ai import (
     WritingOutput,
 )
 from app.schemas.category import CategoryBrief
+<<<<<<< HEAD
 from app.schemas.user import UserBrief
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 from app.services.article_service import ArticleService
 from app.utils.diff import compute_line_diff
 from app.utils.text import is_valid_tag, normalize_tag
@@ -55,6 +71,7 @@ SUMMARY_MAX_LENGTH = 500
 MAX_SEARCH_TERMS = 8
 RESULTS_PER_TERM = 10
 MAX_CONTEXT_ARTICLES = 5
+<<<<<<< HEAD
 MAX_LISTED_ARTICLES = 20
 NO_MATCH_ANSWER = "I could not find this information in the available wiki articles."
 
@@ -63,6 +80,9 @@ SCORE_TITLE_MATCH = 5
 SCORE_CATEGORY_MATCH = 4
 SCORE_TAG_MATCH = 3
 SCORE_CONTENT_MATCH = 1
+=======
+NO_MATCH_ANSWER = "I couldn't find any articles you have access to that cover this question."
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 _WORD = re.compile(r"[a-z0-9][a-z0-9.+#_-]*")
 _STOPWORDS = frozenset(
@@ -105,7 +125,10 @@ class AIService:
     def __init__(self, db: Session, provider: AIProvider | None) -> None:
         self.db = db
         self._provider = provider
+<<<<<<< HEAD
         self.usage_log = AIQueryLogRepository(db)
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
     @property
     def provider(self) -> AIProvider:
@@ -117,6 +140,7 @@ class AIService:
     def enabled(self) -> bool:
         return self._provider is not None
 
+<<<<<<< HEAD
     def _log_usage(self, user: User, feature: str) -> None:
         """Best-effort usage tracking for the dashboard's AI-usage widget; never blocks the feature."""
         try:
@@ -126,6 +150,8 @@ class AIService:
             self.db.rollback()
             logger.warning("Failed to record AI usage log (user=%s feature=%s)", user.id, feature, exc_info=True)
 
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
     # ------------------------------------------------------------ change summaries
     def summarize_change(self, old_title: str, old_content: str, new_title: str, new_content: str) -> str:
         diff = format_diff_for_prompt(old_title, old_content, new_title, new_content)
@@ -140,7 +166,11 @@ class AIService:
         return summary[:SUMMARY_MAX_LENGTH]
 
     # ------------------------------------------------------------ tags & category
+<<<<<<< HEAD
     def suggest_metadata(self, title: str, content: str, user: User) -> MetadataSuggestionOut:
+=======
+    def suggest_metadata(self, title: str, content: str) -> MetadataSuggestionOut:
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         categories = [category for category, _count in CategoryRepository(self.db).list_with_counts()]
         existing_tags = [tag.name for tag, _count in TagRepository(self.db).list_with_counts(limit=200)]
 
@@ -166,7 +196,10 @@ class AIService:
         # Only ever suggest a category that already exists (creating one is an admin action).
         wanted = (result.category or "").strip().lower()
         match = next((c for c in categories if c.name.lower() == wanted), None)
+<<<<<<< HEAD
         self._log_usage(user, "suggest-metadata")
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         return MetadataSuggestionOut(
             tags=tags,
             category=CategoryBrief.model_validate(match) if match else None,
@@ -174,6 +207,7 @@ class AIService:
         )
 
     # ------------------------------------------------------------ Ask the Wiki
+<<<<<<< HEAD
     @staticmethod
     def _to_ask_source(article: Article) -> AskSource:
         """Attach category/author to every cited source for transparency (Phase 8)."""
@@ -204,6 +238,12 @@ class AIService:
         articles = ArticleService(self.db)
         scores: dict[int, int] = {}
         last_updated: dict[int, float] = {}
+=======
+    def find_relevant_articles(self, question: str, user: User) -> list[Article]:
+        """Rank articles from the existing keyword search, run once per question keyword as ``user``."""
+        articles = ArticleService(self.db)
+        scores: dict[int, int] = {}
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         for term in extract_search_terms(question):
             page = articles.list_articles(
                 ArticleFilter(keyword=term),
@@ -214,6 +254,7 @@ class AIService:
                 user=user,
             )
             for item in page.items:
+<<<<<<< HEAD
                 scores[item.id] = scores.get(item.id, 0) + self._score_match(term, item)
                 last_updated[item.id] = max(last_updated.get(item.id, 0), item.updated_at.timestamp())
 
@@ -317,21 +358,41 @@ class AIService:
         )
         if not candidates:
             logger.info("Ask the Wiki (user %s): no relevant articles found", user.id)
+=======
+                bonus = 2 if term in item.title.lower() else 0
+                scores[item.id] = scores.get(item.id, 0) + 1 + bonus
+
+        ranked = sorted(scores, key=lambda article_id: (-scores[article_id], -article_id))
+        # Re-load each article through the permission-checked accessor before reading its content.
+        return [articles.get_visible_article(article_id, user) for article_id in ranked[:MAX_CONTEXT_ARTICLES]]
+
+    def ask(self, question: str, user: User) -> AskOut:
+        provider = self.provider  # fail fast when disabled, before touching any content
+        candidates = self.find_relevant_articles(question, user)
+        if not candidates:
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
             return AskOut(answered=False, answer=NO_MATCH_ANSWER, sources=[])
 
         context = "\n\n".join(
             f'<article id="{a.id}" title="{escape(a.title)}">\n{_clip(a.content, MAX_ARTICLE_CHARS)}\n</article>'
             for a in candidates
         )
+<<<<<<< HEAD
         prompt = f"{context}\n\nQuestion: {question}"
         logger.debug("Ask the Wiki (user %s): prompt sent to model (%d chars)", user.id, len(prompt))
         result = provider.generate(
             system=prompts.ASK_SYSTEM,
             prompt=prompt,
+=======
+        result = provider.generate(
+            system=prompts.ASK_SYSTEM,
+            prompt=f"{context}\n\nQuestion: {question}",
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
             output=AnswerOutput,
             effort="medium",
             max_tokens=4000,
         )
+<<<<<<< HEAD
         logger.debug("Ask the Wiki (user %s): raw model response=%r", user.id, result)
 
         by_article = {a.id: a for a in candidates}
@@ -353,6 +414,22 @@ class AIService:
 
     # ------------------------------------------------------------ writing help
     def write(self, data: WriteRequest, user: User) -> WriteOut:
+=======
+
+        by_id = {a.id: a for a in candidates}
+        # Keep only ids of articles we actually supplied (and the user can read).
+        source_ids = list(dict.fromkeys(i for i in result.source_ids if i in by_id))
+        answered = result.answered and bool(source_ids)
+        sources = (
+            [AskSource(id=i, title=by_id[i].title, excerpt=by_id[i].excerpt) for i in source_ids] if answered else []
+        )
+        answer = result.answer.strip() if result.answer.strip() else NO_MATCH_ANSWER
+        logger.info("Ask the Wiki for user %s: %d candidates, answered=%s", user.id, len(candidates), answered)
+        return AskOut(answered=answered, answer=answer, sources=sources)
+
+    # ------------------------------------------------------------ writing help
+    def write(self, data: WriteRequest) -> WriteOut:
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         title = f"Article title: {data.title.strip()}\n" if data.title and data.title.strip() else ""
         result = self.provider.generate(
             system=prompts.WRITING_SYSTEM,
@@ -364,7 +441,10 @@ class AIService:
         text = result.text.strip()
         if not text:
             raise AIServiceException("The AI returned an empty result. Please try again.")
+<<<<<<< HEAD
         self._log_usage(user, f"write:{data.action}")
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
         return WriteOut(action=data.action, text=text)
 
 

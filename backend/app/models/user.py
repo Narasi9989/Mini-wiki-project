@@ -30,9 +30,12 @@ class User(Base):
         index=True,
     )
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, nullable=False)
+<<<<<<< HEAD
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime, default=None, nullable=True)
     employee_id: Mapped[str | None] = mapped_column(String(50), nullable=True, index=True)
     department: Mapped[str | None] = mapped_column(String(100), nullable=True)
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
     articles: Mapped[list[Article]] = relationship(
         back_populates="author",

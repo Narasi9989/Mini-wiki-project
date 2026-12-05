@@ -22,10 +22,14 @@ class UserOut(BaseModel):
     name: str
     email: EmailStr
     role: UserRole
+<<<<<<< HEAD
     employee_id: str | None = None
     department: str | None = None
     created_at: UTCDateTime
     last_login_at: UTCDateTime | None = None
+=======
+    created_at: UTCDateTime
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 
 class UserCreate(BaseModel):
@@ -62,6 +66,7 @@ class UserUpdate(BaseModel):
     @classmethod
     def _password_strength(cls, value: str | None) -> str | None:
         return validate_password_strength(value) if value is not None else value
+<<<<<<< HEAD
 
 
 class ProfileUpdate(BaseModel):
@@ -79,3 +84,5 @@ class ProfileUpdate(BaseModel):
     @classmethod
     def _strip_department(cls, value: str | None) -> str | None:
         return value.strip() or None if value is not None else None
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804

@@ -1,9 +1,13 @@
+<<<<<<< HEAD
 import { useState } from 'react';
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 import { Link, useNavigate } from 'react-router-dom';
 import { getErrorMessage } from '../api/axiosClient';
 import Avatar from '../components/Avatar';
 import EmptyState from '../components/EmptyState';
 import Icon from '../components/Icon';
+<<<<<<< HEAD
 import { Skeleton, Spinner } from '../components/Loader';
 import StatCard from '../components/StatCard';
 import StatusBadge from '../components/StatusBadge';
@@ -12,6 +16,13 @@ import { useAsync } from '../hooks/useAsync';
 import { useAuth } from '../hooks/useAuth';
 import { aiService } from '../services/aiService';
 import { collectionService } from '../services/collectionService';
+=======
+import { Skeleton } from '../components/Loader';
+import StatCard from '../components/StatCard';
+import StatusBadge from '../components/StatusBadge';
+import { useAsync } from '../hooks/useAsync';
+import { useAuth } from '../hooks/useAuth';
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 import { dashboardService } from '../services/dashboardService';
 import { timeAgo } from '../utils/format';
 import { permissions } from '../utils/permissions';
@@ -23,6 +34,7 @@ function greeting() {
   return 'Good evening';
 }
 
+<<<<<<< HEAD
 function healthTone(score) {
   if (score >= 80) return 'success';
   if (score >= 50) return 'warning';
@@ -119,6 +131,13 @@ export default function DashboardPage() {
   const { data: collections } = useAsync(() => collectionService.list(), []);
   const canSeeAll = permissions.seeAllStatuses(user.role);
   const canCreate = permissions.createArticle(user.role);
+=======
+export default function DashboardPage() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const { data: stats, loading, error, reload } = useAsync(() => dashboardService.stats(), []);
+  const canSeeAll = permissions.seeAllStatuses(user.role);
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
   if (error) {
     return (
@@ -141,6 +160,7 @@ export default function DashboardPage() {
   const distribution = stats
     ? [
         { key: 'PUBLISHED', label: 'Published', value: stats.published_articles, tone: 'success' },
+<<<<<<< HEAD
         { key: 'IN_REVIEW', label: 'In Review', value: stats.in_review_articles, tone: 'info' },
         { key: 'DRAFT', label: 'Draft', value: stats.draft_articles, tone: 'warning' },
         { key: 'NEEDS_UPDATE', label: 'Needs Update', value: stats.needs_update_articles, tone: 'danger' },
@@ -159,12 +179,21 @@ export default function DashboardPage() {
     };
     reader.readAsText(file);
   };
+=======
+        { key: 'DRAFT', label: 'Draft', value: stats.draft_articles, tone: 'warning' },
+        { key: 'ARCHIVED', label: 'Archived', value: stats.archived_articles, tone: 'muted' },
+      ]
+    : [];
+  const maxCategory = Math.max(1, ...(stats?.top_categories || []).map((c) => c.article_count));
+  const goStatus = canSeeAll ? (status) => navigate(`/articles?status=${status}`) : undefined;
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
   return (
     <div className="page">
       <div className="dashboard-hero card">
         <div>
           <div className="eyebrow">{new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</div>
+<<<<<<< HEAD
           <h1>Your team&apos;s knowledge, connected.</h1>
           <p>Create, discover, and keep knowledge up to date.</p>
         </div>
@@ -178,11 +207,26 @@ export default function DashboardPage() {
           {canCreate && (
             <Link to="/articles/new" className="btn btn-white">
               <Icon name="plus" size={16} /> Create Article
+=======
+          <h1>
+            {greeting()}, {user.name.split(' ')[0]} 👋
+          </h1>
+          <p>Here&apos;s what&apos;s happening in your knowledge base today.</p>
+        </div>
+        <div className="hero-actions">
+          <Link to="/search" className="btn btn-glass">
+            <Icon name="search" size={16} /> Search
+          </Link>
+          {permissions.createArticle(user.role) && (
+            <Link to="/articles/new" className="btn btn-white">
+              <Icon name="plus" size={16} /> Write article
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
             </Link>
           )}
         </div>
       </div>
 
+<<<<<<< HEAD
       {canSeeAll && needsAttention > 0 && (
         <div className="card alert-banner flex items-center justify-between gap-4 rounded-xl border border-brand-200 bg-brand-50 p-4 dark:border-brand-800 dark:bg-brand-900/30">
           <div>
@@ -202,13 +246,25 @@ export default function DashboardPage() {
         <StatCard label="In Review" value={stats?.in_review_articles} icon="clock" tone="info" hint="Requires attention" onClick={goStatus && (() => goStatus('IN_REVIEW'))} delay={100} />
         <StatCard label="Needs Update" value={stats?.needs_update_articles} icon="alert" tone="danger" hint={`${stats?.stale_articles ?? 0} older than 90 days`} onClick={goStatus && (() => goStatus('NEEDS_UPDATE'))} delay={150} />
         <StatCard label="Contributors" value={stats?.contributors} icon="users" tone="muted" hint="Active this period" onClick={() => navigate('/articles')} delay={200} />
+=======
+      <div className="stat-grid">
+        <StatCard label="Total Articles" value={stats?.total_articles} icon="book" tone="primary" hint={`${stats?.total_versions ?? 0} revisions tracked`} onClick={() => navigate('/articles')} delay={0} />
+        <StatCard label="Categories" value={stats?.total_categories} icon="folder" tone="info" hint={`${stats?.total_tags ?? 0} tags in use`} onClick={() => navigate('/categories')} delay={50} />
+        <StatCard label="Published" value={stats?.published_articles} icon="check" tone="success" hint="Live for all readers" onClick={goStatus && (() => goStatus('PUBLISHED'))} delay={100} />
+        <StatCard label="Drafts" value={stats?.draft_articles} icon="edit" tone="warning" hint="Work in progress" onClick={goStatus && (() => goStatus('DRAFT'))} delay={150} />
+        <StatCard label="Archived" value={stats?.archived_articles} icon="archive" tone="muted" hint="Retired content" onClick={goStatus && (() => goStatus('ARCHIVED'))} delay={200} />
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
       </div>
 
       <div className="dashboard-grid">
         <section className="card panel recent-panel">
           <div className="panel-header">
             <div>
+<<<<<<< HEAD
               <h3>Knowledge Library</h3>
+=======
+              <h3>Recent updates</h3>
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
               <p>Latest changes across the knowledge base</p>
             </div>
             <Link to="/articles" className="btn btn-ghost btn-sm">
@@ -247,6 +303,7 @@ export default function DashboardPage() {
         </section>
 
         <div className="dashboard-side">
+<<<<<<< HEAD
           {aiEnabled && <AskWikiWidget />}
 
           <section className="card panel">
@@ -331,6 +388,8 @@ export default function DashboardPage() {
         </section>
 
         <div className="dashboard-side">
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
           <section className="card panel">
             <div className="panel-header">
               <div>
@@ -370,6 +429,7 @@ export default function DashboardPage() {
               </div>
             </div>
             <ul className="bar-list">
+<<<<<<< HEAD
               {stats?.top_categories.map((c) => {
                 const maxCategory = Math.max(1, ...(stats?.top_categories || []).map((cc) => cc.article_count));
                 return (
@@ -386,6 +446,21 @@ export default function DashboardPage() {
                   </li>
                 );
               })}
+=======
+              {stats?.top_categories.map((c) => (
+                <li key={c.id}>
+                  <Link to={`/articles?category_id=${c.id}`}>
+                    <div className="bar-row">
+                      <span>{c.name}</span>
+                      <strong>{c.article_count}</strong>
+                    </div>
+                    <div className="bar-track">
+                      <span className="bar-fill" style={{ width: `${(c.article_count / maxCategory) * 100}%` }} />
+                    </div>
+                  </Link>
+                </li>
+              ))}
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
             </ul>
           </section>
         </div>
@@ -395,7 +470,11 @@ export default function DashboardPage() {
         <section className="card panel">
           <div className="panel-header">
             <div>
+<<<<<<< HEAD
               <h3>Recent Team Activity</h3>
+=======
+              <h3>Activity feed</h3>
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
               <p>Recent revisions by your team</p>
             </div>
           </div>
@@ -422,4 +501,7 @@ export default function DashboardPage() {
     </div>
   );
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804

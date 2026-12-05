@@ -1,23 +1,33 @@
 import axios from 'axios';
 
 const TOKEN_KEY = 'miniwiki.token';
+<<<<<<< HEAD
 const REFRESH_TOKEN_KEY = 'miniwiki.refreshToken';
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 export const tokenStorage = {
   get: () => localStorage.getItem(TOKEN_KEY),
   set: (token) => localStorage.setItem(TOKEN_KEY, token),
+<<<<<<< HEAD
   getRefresh: () => localStorage.getItem(REFRESH_TOKEN_KEY),
   setRefresh: (token) => localStorage.setItem(REFRESH_TOKEN_KEY, token),
   clear: () => {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(REFRESH_TOKEN_KEY);
   },
+=======
+  clear: () => localStorage.removeItem(TOKEN_KEY),
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 };
 
 export const UNAUTHORIZED_EVENT = 'miniwiki:unauthorized';
 
+<<<<<<< HEAD
 const AUTH_ENDPOINTS_WITHOUT_RETRY = ['/auth/login', '/auth/register', '/auth/refresh'];
 
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '/api',
   timeout: 20000,
@@ -32,6 +42,7 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
+<<<<<<< HEAD
 // Multiple requests can 401 around the same moment (e.g. a page firing several API calls at
 // once); share a single in-flight refresh so only one /auth/refresh call is ever made.
 let refreshPromise = null;
@@ -74,6 +85,14 @@ apiClient.interceptors.response.use(
     }
 
     if (status === 401 && !isAuthEndpoint && tokenStorage.get()) {
+=======
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status;
+    const url = error.config?.url || '';
+    if (status === 401 && tokenStorage.get() && !url.includes('/auth/login')) {
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
       tokenStorage.clear();
       window.dispatchEvent(new CustomEvent(UNAUTHORIZED_EVENT));
     }

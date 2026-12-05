@@ -1,6 +1,10 @@
 """SQLite / database initialisation."""
 
+<<<<<<< HEAD
 from sqlalchemy import func, inspect, select, text
+=======
+from sqlalchemy import func, select
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 from app.core.config import settings
 from app.core.logging_config import get_logger
@@ -16,6 +20,7 @@ logger = get_logger(__name__)
 
 def create_tables() -> None:
     Base.metadata.create_all(bind=engine)
+<<<<<<< HEAD
     _apply_lightweight_migrations()
     logger.info("Database tables verified at %s", settings.database_url)
 
@@ -43,6 +48,11 @@ def _apply_lightweight_migrations() -> None:
             logger.info("Migrated users table: added department column")
 
 
+=======
+    logger.info("Database tables verified at %s", settings.database_url)
+
+
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 def drop_tables() -> None:
     Base.metadata.drop_all(bind=engine)
     logger.warning("All database tables dropped")

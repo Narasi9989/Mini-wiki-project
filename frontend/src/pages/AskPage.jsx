@@ -9,6 +9,7 @@ import PageHeader from '../components/PageHeader';
 import { useAIStatus } from '../hooks/useAIStatus';
 import { aiService } from '../services/aiService';
 
+<<<<<<< HEAD
 const EXAMPLES = [
   'How do I request VPN access?',
   'What is the leave policy?',
@@ -16,6 +17,9 @@ const EXAMPLES = [
   'Show DevOps runbooks',
   'How many HR articles are available?',
 ];
+=======
+const EXAMPLES = ['How do I request VPN access?', 'What is the code review process?', 'How do I submit expenses?'];
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
 
 export default function AskPage() {
   const aiEnabled = useAIStatus();
@@ -125,17 +129,24 @@ export default function AskPage() {
           )}
           {item.sources.length > 0 && (
             <div className="ask-sources">
+<<<<<<< HEAD
               <div className="field-label">Sources used</div>
+=======
+              <div className="field-label">Sources</div>
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
               {item.sources.map((source) => (
                 <Link key={source.id} to={`/articles/${source.id}`} className="ask-source">
                   <Icon name="file" size={15} />
                   <span>
                     <strong>{source.title}</strong>
+<<<<<<< HEAD
                     <small>
                       {source.category && `Category: ${source.category.name}`}
                       {source.category && source.author && ' · '}
                       {source.author && `Author: ${source.author.name}`}
                     </small>
+=======
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
                     <small>{source.excerpt}</small>
                   </span>
                 </Link>
@@ -143,12 +154,16 @@ export default function AskPage() {
             </div>
           )}
           <p className="field-hint">
+<<<<<<< HEAD
             <Icon name="info" size={12} />{' '}
             {item.grounded_by === 'database'
               ? 'Answered directly from the database (exact figures, not AI-generated).'
               : item.grounded_by === 'application'
                 ? 'Answered from Mini Wiki application knowledge (roles, versioning, search, etc.).'
                 : 'AI-generated from wiki articles. Check the sources for details.'}
+=======
+            <Icon name="info" size={12} /> AI-generated from wiki articles. Check the sources for details.
+>>>>>>> 8c6c7213bda90ed4bd1487117cd32f256f69a804
           </p>
         </article>
       ))}
