@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 76" role="img" aria-label="KnowNest — dark navy panel">
+  <defs>
+    <linearGradient id="kn-db" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#5BA8FF"/>
+      <stop offset="100%" stop-color="#1038C0"/>
+    </linearGradient>
+    <linearGradient id="kn-db-ls" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.13"/>
+    </linearGradient>
+    <linearGradient id="kn-db-rs" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark navy background -->
+  <rect width="330" height="76" rx="14" fill="#0D1B3E"/>
+
+  <!-- Icon at x=10 -->
+  <rect x="10" y="6" width="64" height="64" rx="14" fill="url(#kn-db)"/>
+  <path d="M18,24 Q18,21 21,21 L39,21 L39,57 L21,57 Q18,57 18,54 Z" fill="#ffffff"/>
+  <path d="M34,21 L39,21 L39,57 L34,57 Z" fill="url(#kn-db-ls)"/>
+  <path d="M45,21 L63,21 Q66,21 66,24 L66,54 Q66,57 63,57 L45,57 Z" fill="#ffffff"/>
+  <path d="M45,21 L50,21 L50,57 L45,57 Z" fill="url(#kn-db-rs)"/>
+  <line x1="22" y1="31" x2="36" y2="31" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="22" y1="39" x2="36" y2="39" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="22" y1="47" x2="31" y2="47" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="48" y1="31" x2="62" y2="31" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="48" y1="39" x2="62" y2="39" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="48" y1="47" x2="57" y2="47" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="42" cy="16" r="5" fill="#22C55E"/>
+  <circle cx="40.5" cy="14.5" r="1.6" fill="#ffffff" fill-opacity="0.35"/>
+
+  <!-- Wordmark white -->
+  <text x="88" y="46"
+        font-family="'Inter','Segoe UI',system-ui,-apple-system,Roboto,sans-serif"
+        font-size="30" font-weight="800"
+        fill="#FFFFFF"
+        letter-spacing="-0.6">KnowNest</text>
+
+  <text x="89" y="63"
+        font-family="'Inter','Segoe UI',system-ui,-apple-system,Roboto,sans-serif"
+        font-size="11" font-weight="500"
+        fill="#7C9BC4"
+        letter-spacing="1.8">TEAM KNOWLEDGE, IN ONE PLACE</text>
+</svg>
